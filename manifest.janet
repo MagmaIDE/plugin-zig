@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["zig"]
    :extensions {"zig" ["zig"]}
-   :lsp {"zig" {:markers ["build.zig" "build.zig.zon"] :single-file true}}
    :toolchain {:id "zig.toolchain"
                :language "zig"
                :detect ["build.zig"]

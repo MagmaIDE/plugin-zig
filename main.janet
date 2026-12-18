@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "zig" "treesitter")
-(semantic/register-provider "zig" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -19,8 +17,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "zig" {:command "zig" :args @["fmt" "--stdin"]})
 
 # ── Test detection (`test "name"`) & run-gutter ──────────────────────────────
 
@@ -69,7 +65,7 @@
 
 (command/define "zig-doctor"
   (fn [&]
-    (def tools ["zig" "zls" "codelldb"])
+    (def tools ["zig" "codelldb"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -81,3 +77,5 @@
 (keymap/set "g i" "lsp-implementation" :zig-mode)
 (keymap/set "space c t" "zig-run-test-at-cursor" :zig-mode)
 (keymap/set "space c r" "zig-run-current-file" :zig-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
